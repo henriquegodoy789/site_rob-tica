@@ -1,0 +1,114 @@
+/* configurações gerais */
+:root {
+    --azul-escuro: #071A2D;
+    --azul: #0D47A1;
+    --azul-claro: #29B6F6;
+    --azul-brilhante: #40CFFF;
+    --branco: #F5F9FF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* corpo */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+}
+
+/* cabeçalho */
+header {
+    min-height: 180px;
+    padding: 25px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background-color: #061525;
+}
+
+.gojo {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    max-width: 600px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 11px 16px;
+    color: var(--branco);
+    background-color: #0B2945;
+    border: 1px solid #174D73;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    background-color: var(--azul);
+    border-color: var(--azul-brilhante);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(41, 182, 246, 0.2);
+}
+
+.titulo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.titulo h1 {
+    font-size: 4.8rem;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: 5px;
+    color: var(--azul-brilhante);
+    text-shadow: 0 0 18px rgba(64, 207, 255, 0.25);
+}
+
+.titulo p {
+    margin-top: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #B9DFFF;
+}
+
+.titulo p::after {
+    content: "";
+    display: block;
+    width: 70%;
+    height: 2px;
+    margin-top: 8px;
+    background-color: var(--azul-claro);
+    box-shadow: 0 0 8px rgba(41, 182, 246, 0.5);
+}
