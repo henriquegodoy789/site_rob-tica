@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function iniciarHeader() {
     const header = document.querySelector("header");
+    const nav = document.querySelector("nav");
 
     const alturaInicial = 220;
     const alturaCompacta = 110;
@@ -17,14 +18,18 @@ function iniciarHeader() {
 
         const progresso = scroll / (alturaInicial - alturaCompacta);
 
-        // controla toda a animação
         header.style.setProperty("--progresso", progresso);
 
-        // fixa o header assim que começamos a rolar
         if (window.scrollY > 0) {
             header.classList.add("compacto");
         } else {
             header.classList.remove("compacto");
+        }
+
+        if (progresso >= 0.95) {
+            nav.classList.add("compacto");
+        } else {
+            nav.classList.remove("compacto");
         }
     });
 }
