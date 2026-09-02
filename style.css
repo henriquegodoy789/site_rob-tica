@@ -1,4 +1,6 @@
 /* configurações gerais */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&display=swap');
+
 :root {
     --azul-escuro: #071A2D;
     --azul: #0D47A1;
@@ -15,6 +17,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 /* corpo */
@@ -84,12 +87,15 @@ header.compacto {
 }
 
 .titulo h1 {
+    font-family: "Exo 2", sans-serif;
     font-size: calc(4.8rem + (0.55rem * var(--progresso, 0)));
     font-weight: 800;
     line-height: 0.95;
-    letter-spacing: calc(5px - (3px * var(--progresso, 0)));
+    letter-spacing: calc(4px - (2px * var(--progresso, 0)));
     color: var(--azul-brilhante);
-    text-shadow: 0 0 18px rgba(64, 207, 255, 0.25);
+    text-shadow:
+        0 0 12px rgba(64, 207, 255, 0.25),
+        0 0 30px rgba(64, 207, 255, 0.12);
     transform: translate(
         calc(12px * var(--progresso, 0)),
         calc(15px * var(--progresso, 0))
@@ -143,13 +149,22 @@ nav a {
     font-weight: 600;
     font-size: calc(1rem - (0.1rem * var(--progresso, 0)));
     white-space: nowrap;
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 nav a:hover {
+    transform: translateY(-6px);
     background-color: var(--azul);
     border-color: var(--azul-brilhante);
     color: white;
-    box-shadow: 0 5px 15px rgba(41, 182, 246, 0.2);
+    box-shadow:
+        0 0 5px rgba(64, 207, 255, 0.35),
+        0 0 15px rgba(41, 182, 246, 0.25),
+        0 8px 20px rgba(41, 182, 246, 0.22);
 }
 
 nav a:nth-child(4) {
@@ -160,6 +175,14 @@ nav a:nth-child(4) {
 nav a:nth-child(5) {
     grid-column: 2;
     transform: translateX(50%);
+}
+
+nav a:nth-child(4):hover {
+    transform: translateX(50%) translateY(-6px);
+}
+
+nav a:nth-child(5):hover {
+    transform: translateX(50%) translateY(-6px);
 }
 
 nav.compacto {
@@ -179,6 +202,11 @@ nav.compacto a:nth-child(5) {
     transform: none;
 }
 
+nav.compacto a:nth-child(4):hover,
+nav.compacto a:nth-child(5):hover {
+    transform: translateY(-6px);
+}
+
 /* conteúdo principal */
 main {
     width: min(1200px, 90%);
@@ -187,9 +215,35 @@ main {
 }
 
 section {
+    position: relative;
     scroll-margin-top: 150px;
     padding: 90px 0;
     border-bottom: 1px solid rgba(41, 182, 246, 0.18);
+}
+
+section:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: -20%;
+    width: 20%;
+    height: 2px;
+    background-color: var(--azul-brilhante);
+    box-shadow:
+        0 0 5px var(--azul-claro),
+        0 0 12px var(--azul-claro),
+        0 0 25px rgba(41, 182, 246, 0.6);
+    animation: energia-secao 5s linear infinite;
+}
+
+@keyframes energia-secao {
+    from {
+        left: -20%;
+    }
+
+    to {
+        left: 100%;
+    }
 }
 
 section:last-child {
@@ -200,29 +254,41 @@ section:last-child {
 section h2 {
     position: relative;
     margin-bottom: 45px;
+    font-family: "Exo 2", sans-serif;
     color: var(--azul-brilhante);
-    font-size: 2.5rem;
+    font-size: 2.7rem;
     font-weight: 800;
     line-height: 1.1;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 5px rgba(64, 207, 255, 0.35),
+        0 0 15px rgba(64, 207, 255, 0.25),
+        0 0 30px rgba(64, 207, 255, 0.12);
 }
 
 section h2::after {
     content: "";
     display: block;
-    width: 70px;
+    width: 85px;
     height: 3px;
-    margin-top: 14px;
-    background-color: var(--azul-claro);
-    box-shadow: 0 0 10px rgba(41, 182, 246, 0.45);
+    margin-top: 16px;
+    border-radius: 3px;
+    background-color: var(--azul-brilhante);
+    box-shadow:
+        0 0 5px var(--azul-claro),
+        0 0 12px var(--azul-claro),
+        0 0 25px rgba(41, 182, 246, 0.55);
 }
 
 section h3 {
     margin-top: 38px;
     margin-bottom: 14px;
+    font-family: "Exo 2", sans-serif;
     color: #B9DFFF;
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 1px;
 }
 
 /* textos */
@@ -266,23 +332,66 @@ video {
 
 .arduino,
 .protoboard {
-    width: min(700px, 100%);
-    margin: 35px auto;
-    border: 1px solid #174D73;
-    border-radius: 12px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(64, 207, 255, 0.55);
+    box-shadow:
+        0 0 5px rgba(41, 182, 246, 0.15),
+        0 0 15px rgba(41, 182, 246, 0.08),
+        0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.introducao-imagem img,
+.objetivos-imagem img,
+.acessibilidade-imagem img {
+    animation: imagem-fluxo 4s ease-in-out infinite;
+}
+
+@keyframes imagem-fluxo {
+    0%, 100% {
+        filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.4));
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 20px 35px rgba(0, 0, 0, 0.4))
+            drop-shadow(0 0 18px rgba(41, 182, 246, 0.12));
+    }
 }
 
 /* código */
 .codigo-container {
+    position: relative;
     width: 100%;
     max-width: 1000px;
     margin: 45px auto;
-    overflow-x: auto;
+    overflow: hidden;
     border: 1px solid #174D73;
     border-radius: 12px;
     background-color: #061525;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.codigo-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -30%;
+    width: 30%;
+    height: 1px;
+    background-color: var(--azul-brilhante);
+    box-shadow:
+        0 0 6px var(--azul-claro),
+        0 0 15px rgba(41, 182, 246, 0.7);
+    animation: energia-codigo 4s linear infinite;
+}
+
+@keyframes energia-codigo {
+    from {
+        left: -30%;
+    }
+
+    to {
+        left: 100%;
+    }
 }
 
 .codigo-container pre {
@@ -314,18 +423,60 @@ video {
         0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
+/* animação neon do vídeo */
+@keyframes neon-pulse {
+    0%, 100% {
+        box-shadow:
+            0 0 5px rgba(41, 182, 246, 0.15),
+            0 0 15px rgba(41, 182, 246, 0.08);
+    }
+
+    50% {
+        box-shadow:
+            0 0 8px rgba(41, 182, 246, 0.3),
+            0 0 25px rgba(41, 182, 246, 0.15);
+    }
+}
+
 /* rodapé */
 footer {
+    position: relative;
+    min-height: 180px;
     margin-top: 20px;
-    padding: 45px 20px;
-    text-align: center;
+    padding: 35px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
     border-top: 1px solid rgba(41, 182, 246, 0.18);
     background-color: #061525;
 }
 
 footer p {
-    color: #8FB4D4;
-    font-size: 0.9rem;
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    color: #B9DFFF;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow:
+        0 0 10px rgba(64, 207, 255, 0.12);
+}
+
+.miku {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    z-index: 1;
+    width: 130px;
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    pointer-events: none;
+    filter:
+        drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45))
+        drop-shadow(0 0 15px rgba(41, 182, 246, 0.12));
 }
 
 /* introdução */
@@ -466,13 +617,17 @@ footer p {
 
 .etapa-titulo {
     position: relative;
-    margin-top: 75px;
+    margin-top: 80px;
     margin-bottom: 30px;
-    padding-left: 20px;
+    padding-left: 22px;
+    font-family: "Exo 2", sans-serif;
     color: var(--azul-brilhante);
-    font-size: 1.65rem;
+    font-size: 1.75rem;
     font-weight: 700;
     line-height: 1.2;
+    letter-spacing: 1px;
+    text-shadow:
+        0 0 12px rgba(64, 207, 255, 0.12);
 }
 
 .etapa-titulo::before {
@@ -484,7 +639,9 @@ footer p {
     height: calc(100% - 4px);
     border-radius: 4px;
     background-color: var(--azul-claro);
-    box-shadow: 0 0 10px rgba(41, 182, 246, 0.45);
+    box-shadow:
+        0 0 8px rgba(41, 182, 246, 0.55),
+        0 0 18px rgba(41, 182, 246, 0.18);
 }
 
 .etapa-titulo:first-of-type {
@@ -543,4 +700,730 @@ footer p {
 
 .secao-montagem .video-container video {
     width: 100%;
+}
+
+/* composição do vídeo */
+.video-composicao {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 700px;
+    margin: 80px auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-composicao::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(41, 182, 246, 0.12);
+    border-radius: 20px;
+    pointer-events: none;
+    box-shadow:
+        0 0 12px rgba(41, 182, 246, 0.05);
+}
+
+.video-composicao .video-container {
+    position: relative;
+    z-index: 2;
+    width: 780px;
+    max-width: 68%;
+    margin: 0;
+}
+
+.video-composicao .video-container video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #174D73;
+    border-radius: 14px;
+    animation: neon-pulse 3s ease-in-out infinite;
+    box-shadow:
+        0 0 0 1px rgba(41, 182, 246, 0.08),
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        0 0 35px rgba(41, 182, 246, 0.08);
+}
+
+.video-composicao > img {
+    position: absolute;
+    z-index: 1;
+    width: 300px;
+    height: 330px;
+    max-width: none;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.45));
+    pointer-events: none;
+}
+
+/* personagens */
+.satorugojo {
+    top: -20px;
+    left: -80px;
+}
+
+.sukuna {
+    top: -20px;
+    right: -80px;
+}
+
+
+.bombdevil {
+    bottom: -20px;
+    left: -80px;
+}
+
+.chainsawman {
+    bottom: -20px;
+    right: -80px;
+}
+
+/* ///AQUI COMEÇA A RESPONSIVIDADE///  */
+/* tablet */
+@media (max-width: 1000px) {
+
+    /* cabeçalho */
+    header {
+        gap: 25px;
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .logo {
+        gap: 12px;
+    }
+
+    .logo img {
+        width: 160px;
+        height: 160px;
+    }
+
+    .titulo h1 {
+        font-size: 3.8rem;
+    }
+
+    nav {
+        width: 460px;
+        max-width: 460px;
+    }
+
+    /* conteúdo */
+    main {
+        width: 92%;
+    }
+
+    .introducao-conteudo,
+    .objetivos-conteudo,
+    .acessibilidade-conteudo {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .introducao-imagem,
+    .objetivos-imagem,
+    .acessibilidade-imagem {
+        order: -1;
+    }
+
+    .introducao-imagem img,
+    .objetivos-imagem img,
+    .acessibilidade-imagem img {
+        width: min(320px, 70%);
+        max-height: 420px;
+    }
+
+    /* materiais */
+    .materiais-conteudo {
+        grid-template-columns: 1fr 1fr;
+        gap: 45px;
+    }
+
+    /* montagem */
+    .etapa-conteudo,
+    .etapa-conteudo.etapa-invertida {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .etapa-conteudo.etapa-invertida .etapa-texto,
+    .etapa-conteudo.etapa-invertida img {
+        order: initial;
+    }
+
+    .etapa-conteudo img {
+        width: min(500px, 85%);
+    }
+
+    /* vídeo */
+    .video-composicao {
+        height: 520px;
+        margin-top: 70px;
+    }
+
+    .video-composicao .video-container {
+        width: 72%;
+        max-width: 72%;
+    }
+
+    .video-composicao > img {
+        width: 190px;
+        height: 220px;
+    }
+
+    .satorugojo {
+        top: -5px;
+        left: -15px;
+    }
+
+    .sukuna {
+        top: -5px;
+        right: -15px;
+    }
+
+    .bombdevil {
+        bottom: -5px;
+        left: -15px;
+    }
+
+    .chainsawman {
+        bottom: -5px;
+        right: -15px;
+    }
+}
+
+
+/* celular */
+.menu-mobile {
+    display: none;
+}
+
+@media (max-width: 750px) {
+
+    /* cabeçalho */
+    .header-container {
+        height: 95px !important;
+    }
+
+     header {
+        --progresso: 0 !important;
+    }
+
+    .logo,
+    .titulo,
+    .titulo h1,
+    .slogan,
+    .menu-mobile {
+        --progresso: 0 !important;
+    }
+
+    header,
+    header.compacto {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 95px !important;
+        min-height: 95px !important;
+        padding: 8px 5% !important;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        background-color: #061525 !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+        border-bottom: 1px solid #123B5A !important;
+        overflow: visible;
+        will-change: auto;
+    }
+
+    .gojo {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .logo {
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 58px !important;
+        height: 58px !important;
+    }
+
+    .titulo h1 {
+        font-size: 2.2rem !important;
+        letter-spacing: 1px;
+        transform: none !important;
+        white-space: nowrap;
+        will-change: auto;
+    }
+
+    .slogan {
+        display: none !important;
+    }
+
+    /* botão do menu */
+    .menu-mobile {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        padding: 10px 13px;
+
+        color: var(--branco);
+        background-color: #0B2945;
+
+        border: 1px solid #174D73;
+        border-radius: 8px;
+
+        font-family: Arial, sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+
+        cursor: pointer;
+
+        transition:
+            background-color 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .menu-mobile:hover,
+    .menu-mobile.ativo {
+        background-color: var(--azul);
+        border-color: var(--azul-brilhante);
+
+        box-shadow:
+            0 0 8px rgba(64, 207, 255, 0.3),
+            0 0 18px rgba(41, 182, 246, 0.2);
+    }
+
+    /* navegação mobile */
+    nav {
+        display: none !important;
+    }
+
+    nav.menu-aberto {
+        position: fixed;
+
+        top: 95px;
+        left: 0;
+
+        width: 100%;
+        max-width: none;
+
+        padding: 15px 5%;
+
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+
+        gap: 7px;
+
+        background-color: #061525;
+
+        border-bottom: 1px solid #174D73;
+
+        box-shadow:
+            0 15px 30px rgba(0, 0, 0, 0.35);
+
+        z-index: 999;
+    }
+
+    nav.menu-aberto a {
+        width: 100%;
+
+        min-height: 42px;
+
+        padding: 9px 12px;
+
+        font-size: 0.9rem;
+
+        transform: none !important;
+    }
+
+    nav.menu-aberto a:hover {
+        transform: none !important;
+    }
+
+    nav.menu-aberto a:nth-child(4),
+    nav.menu-aberto a:nth-child(5) {
+        grid-column: auto !important;
+        transform: none !important;
+    }
+
+    /* conteúdo */
+    main {
+        width: 90%;
+        padding-top: 15px;
+    }
+
+    section {
+        padding: 60px 0;
+        scroll-margin-top: 120px;
+    }
+
+    section h2 {
+        font-size: 2.1rem;
+        margin-bottom: 35px;
+    }
+
+    section h3 {
+        font-size: 1.25rem;
+    }
+
+    section p {
+        font-size: 0.98rem;
+        line-height: 1.7;
+    }
+
+    section li {
+        font-size: 0.98rem;
+    }
+
+    /* imagens */
+    .introducao-imagem img,
+    .objetivos-imagem img,
+    .acessibilidade-imagem img {
+        width: min(300px, 80%);
+        max-height: 380px;
+    }
+
+    /* materiais */
+    .materiais-conteudo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    /* montagem */
+    .montagem-introducao {
+        margin-bottom: 55px;
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+
+    .etapa-titulo {
+        margin-top: 55px;
+        margin-bottom: 25px;
+        font-size: 1.45rem;
+    }
+
+    .etapa-conteudo,
+    .etapa-conteudo.etapa-invertida {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .etapa-conteudo.etapa-invertida .etapa-texto,
+    .etapa-conteudo.etapa-invertida img {
+        order: initial;
+    }
+
+    .etapa-conteudo img {
+        width: min(500px, 100%);
+    }
+
+    /* código */
+    .codigo-container {
+        width: 100%;
+        margin: 35px 0;
+
+        border-radius: 10px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .codigo-container pre {
+        padding: 16px;
+        font-size: 0.76rem;
+        line-height: 1.55;
+    }
+
+    /* vídeo */
+    .video-composicao {
+        width: 100%;
+        height: auto;
+
+        margin: 70px 0 80px;
+        padding: 0;
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 115px auto 115px;
+
+        grid-template-areas:
+            "gojo sukuna"
+            "video video"
+            "bomb chainsaw";
+
+        gap: 0 8px;
+
+        overflow: visible;
+    }
+
+    .video-composicao::before {
+        display: none;
+    }
+
+    .video-composicao .video-container {
+        grid-area: video;
+
+        position: relative;
+        z-index: 2;
+
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0;
+    }
+
+    .video-composicao .video-container video {
+        width: 100%;
+        height: auto;
+
+        display: block;
+    }
+
+    .video-composicao > img {
+        position: static;
+
+        width: 110px;
+        height: 115px;
+
+        max-width: 100%;
+
+        object-fit: contain;
+
+        justify-self: center;
+
+        pointer-events: none;
+
+        filter: drop-shadow(
+            0 15px 25px rgba(0, 0, 0, 0.45)
+        );
+    }
+
+    /* personagens acima do vídeo */
+    .satorugojo {
+        grid-area: gojo;
+
+        align-self: end;
+    }
+
+    .sukuna {
+        grid-area: sukuna;
+
+        align-self: end;
+    }
+
+    /* personagens abaixo do vídeo */
+    .bombdevil {
+        grid-area: bomb;
+
+        align-self: start;
+    }
+
+    .chainsawman {
+        grid-area: chainsaw;
+
+        align-self: start;
+    }
+
+    /* rodapé */
+    footer {
+        min-height: 155px;
+        padding: 30px 5%;
+    }
+
+    footer p {
+        max-width: 70%;
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    .miku {
+        width: 100px;
+        right: 3%;
+    }
+}
+
+
+/* celulares pequenos */
+@media (max-width: 500px) {
+
+    /* cabeçalho */
+    .header-container {
+        height: 90px !important;
+    }
+
+    header,
+    header.compacto {
+        height: 90px !important;
+        min-height: 90px !important;
+
+        padding: 8px 4% !important;
+
+        gap: 10px;
+    }
+
+    .logo {
+        gap: 6px;
+    }
+
+    .logo img {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    .titulo h1 {
+        font-size: 1.85rem !important;
+        letter-spacing: 1px;
+    }
+
+    /* botão */
+    .menu-mobile {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+    }
+
+    /* painel */
+    nav.menu-aberto {
+        top: 90px;
+        padding: 12px 4%;
+    }
+
+    nav.menu-aberto a {
+        min-height: 40px;
+        font-size: 0.82rem;
+    }
+
+    /* conteúdo */
+    main {
+        width: 92%;
+        padding-top: 10px;
+    }
+
+    section {
+        padding: 50px 0;
+        scroll-margin-top: 105px;
+    }
+
+    section h2 {
+        font-size: 1.75rem;
+        line-height: 1.15;
+        letter-spacing: 1px;
+        margin-bottom: 30px;
+    }
+
+    section h2::after {
+        width: 65px;
+        margin-top: 12px;
+    }
+
+    section h3 {
+        font-size: 1.15rem;
+        line-height: 1.35;
+    }
+
+    section p {
+        font-size: 0.94rem;
+        line-height: 1.7;
+    }
+
+    section ul {
+        padding-left: 20px;
+    }
+
+    section li {
+        font-size: 0.94rem;
+        line-height: 1.55;
+    }
+
+    /* imagens */
+    .introducao-imagem img,
+    .objetivos-imagem img,
+    .acessibilidade-imagem img {
+        width: min(260px, 85%);
+        max-height: 330px;
+    }
+
+    /* objetivos */
+    .objetivo-grupo {
+        margin-bottom: 30px;
+    }
+
+    .objetivo-grupo h3 {
+        padding-left: 14px;
+    }
+
+    /* montagem */
+    .montagem-introducao {
+        margin-bottom: 45px;
+        font-size: 0.95rem;
+    }
+
+    .etapa-titulo {
+        margin-top: 50px;
+        margin-bottom: 22px;
+        padding-left: 17px;
+        font-size: 1.25rem;
+    }
+
+    .etapa-conteudo {
+        gap: 25px;
+    }
+
+    .etapa-conteudo img {
+        border-radius: 10px;
+    }
+
+    /* código */
+    .codigo-container {
+        margin: 30px 0;
+        border-radius: 8px;
+    }
+
+    .codigo-container pre {
+        padding: 14px;
+        font-size: 0.68rem;
+        line-height: 1.5;
+    }
+
+    /* vídeo */
+    .video-composicao {
+        grid-template-rows: 95px auto 95px;
+
+        margin-top: 60px;
+        margin-bottom: 70px;
+
+        gap: 0 4px;
+    }
+
+    .video-composicao > img {
+        width: 85px;
+        height: 95px;
+    }
+
+    /* rodapé */
+    footer {
+        min-height: 140px;
+        padding: 25px 4%;
+    }
+
+    footer p {
+        max-width: 68%;
+        font-size: 0.76rem;
+    }
+
+    .miku {
+        width: 85px;
+        right: 2%;
+    }
 }

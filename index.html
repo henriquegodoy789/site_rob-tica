@@ -28,12 +28,14 @@
             <a href="#materiais"><span>🧰</span> Materiais</a>
             <a href="#montagem"><span>⚙️</span> Montagem</a>
         </nav>
-    </header>
+        <button class="menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false">
+          ☰ Menu
+        </button>
+     </header>
     </div>
 
-    <main>
-    
-    <section id="introducao">
+   <main>
+     <section id="introducao">
          <h2>🚦 O FluxSync</h2>
 
       <div class="introducao-conteudo">
@@ -159,7 +161,7 @@
     </div>
 
     <h3 class="etapa-titulo">Montagem do Circuito</h3>
-    <div class="etapa-conteudo etapa-invertida"">
+    <div class="etapa-conteudo etapa-invertida">
         <div class="etapa-texto">
             <p>Com os componentes separados, iniciamos a montagem do circuito na protoboard. Os LEDs foram posicionados de acordo com as funções que cada um desempenharia no sistema, representando as luzes dos semáforos para veículos e pedestres.</p>
             <p>Em seguida, foram adicionados os resistores de 220 Ω, responsáveis por limitar a corrente elétrica que passa pelos LEDs. Depois, utilizamos os jumpers para realizar as conexões entre os componentes da protoboard e as portas digitais do Arduino Uno.</p>
@@ -238,17 +240,24 @@
         <p>O resultado mostra na prática a relação entre eletrônica, programação e organização do trânsito. Mais do que simplesmente acender e apagar LEDs, o protótipo demonstra como diferentes componentes podem trabalhar juntos para representar uma situação do cotidiano e como a tecnologia pode contribuir para soluções relacionadas à mobilidade e à acessibilidade.</p>
     </div>
 
-       <div class="video-container">
-        <video controls>
+    <div class="video-composicao">
+      <img src="img/gojo.png" alt="Gojo" class="satorugojo">
+      <img src="img/sukuna.png" alt="Sukuna" class="sukuna">
+        <div class="video-container">
+         <video controls>
             <source src="video/montagem.mp4" type="video/mp4">
             Seu navegador não suporta a exibição de vídeos.
-        </video>
+         </video>
+        </div>
+        <img src="img/bombdevil.png" alt="Bomb Devil" class="bombdevil">
+        <img src="img/chainsawman.webp" alt="Chainsaw Man" class="chainsawman">
       </div>
     </section>
 </main>
-
+    
     <footer>
-        <p>FluxSync © 2026 | Desenvolvido por Henrique Godoy e Vitor Renan.</p>
+        <p class="copyright">FluxSync © 2026 | Desenvolvido por Henrique Godoy e Vitor Renan.</p>
+        <img src="img/miku.png" alt="Hatsune Miku" class="miku">
     </footer>
 
     <script src="neymar.js" defer></script>
