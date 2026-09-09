@@ -89,7 +89,7 @@ Através do protótipo, é possível compreender conceitos básicos de programa�
 
 ## 👨‍💻 Desenvolvimento
 
-Projeto desenvolvido como atividade escolar de robótica.
+Projeto desenvolvido por Henrique Godoy e Vitor Renan como atividade escolar de robótica.
 
 **FluxSync**
 *Tecnologia que move, conecta e transforma.*
